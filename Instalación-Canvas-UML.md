@@ -25,7 +25,10 @@ production:
 * `session_store.yml` necesita estar presente, y debe tener la opción `secure: true` habilitada
 
 ## Configuración de [LTIaaS](https://ltiaas.com/)
-Para facilitar la autenticación con nuestro LMS y manejar el flujo de datos de manera más eficiente utilizamos LTIaaS. Es necesario crear una cuenta y configurarlo siguiendo su [guía de configuración](https://ltiaas.com/docs/account_setup/)
+Para facilitar la autenticación con nuestro LMS y manejar el flujo de datos de manera más eficiente utilizamos LTIaaS. Es necesario crear una cuenta y configurarlo siguiendo su [guía de usuario](https://ltiaas.com/docs/account_setup/), así como la [guía de configuración de Canvas](https://ltiaas.com/docs/lms_setup/canvas_setup_json/)
+
+## Instalación de [Java to UML](https://github.com/GrupoTumbado/java-to-uml)
+Canvas UML utiliza Java to UML para analizar el código subido por los alumnos
 
 ## Instalación de Docker (Opcional)
 Para nuestra guía utilizaremos Docker. Docker nos permite descargar imágenes de las diferentes bases de datos utilizadas por Canvas UML de manera sencilla. Si deseas no utilizar Docker será necesario que instales y configures las bases de datos de forma manual.
@@ -137,3 +140,23 @@ sysadmin@appserver:/var/canvas-uml$ nano .env
 ```
 
 Asegúrate de llenar todos los campos con la información relevante.
+
+# Compilación de Canvas UML
+
+En este punto estamos listos para compilar Canvas UML por primera vez.
+```
+sysadmin@appserver:/var/canvas-uml$ npm run build
+sysadmin@appserver:/var/canvas-uml$ nano .env
+```
+
+Asegúrate de llenar todos los campos con la información relevante.
+
+# Ejecutando el código
+Recomendamos utilizar PM2 para manejar de manera automática el servidor de Node:
+```
+sysadmin@appserver:/var/canvas-uml$ npm install pm2@latest -g
+sysadmin@appserver:/var/canvas-uml$ pm2 start apps/dist/main
+```
+
+# Configuraciones finales
+Con el código ejecutandos
