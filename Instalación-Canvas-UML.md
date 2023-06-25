@@ -28,7 +28,7 @@ production:
 Para facilitar la autenticación con nuestro LMS y manejar el flujo de datos de manera más eficiente utilizamos LTIaaS. Es necesario crear una cuenta y configurarlo siguiendo su [guía de usuario](https://ltiaas.com/docs/account_setup/), así como la [guía de configuración de Canvas](https://ltiaas.com/docs/lms_setup/canvas_setup_json/)
 
 ## Instalación de [Java to UML](https://github.com/GrupoTumbado/java-to-uml)
-Canvas UML utiliza Java to UML para analizar el código subido por los alumnos
+Canvas UML utiliza Java to UML para analizar el código subido por los alumnos. Es necesario seguir su [guía de instalación]() para el correcto funcionamiento de esta aplicación.
 
 ## Instalación de Docker (Opcional)
 Para nuestra guía utilizaremos Docker. Docker nos permite descargar imágenes de las diferentes bases de datos utilizadas por Canvas UML de manera sencilla. Si deseas no utilizar Docker será necesario que instales y configures las bases de datos de forma manual.
