@@ -11,3 +11,21 @@ Por último, Canvas UML requiere CPU y RAM. Si bien funcionará en configuracion
 Puedes elegir ejecutar Canvas UML en uno o varios servidores. Puedes instalar la base de datos en el mismo servidor en el que se aloja Canvas UML, o puedes instalarla por separado. Independientemente de lo que elijas, simplemente deberás asegurarte de que todas las partes puedan comunicarse entre ellas, estén donde estén.
 
 Para los fines de este tutorial, nos referiremos al servidor (posiblemente uno de muchos) que ejecuta Canvas UML como appserver, mientras que nos referiremos al servidor que ejecuta tu base de datos como dbserver. Un nodo appserver puede alojar el sitio web, procesar trabajos automatizados o ambos.
+
+# Instalación y configuración de Canvas
+Para la instalación de Canvas, recomendamos seguir su [guía de instalación](https://github.com/instructure/canvas-lms/wiki/Production-Start).
+
+Es importante mencionar algunos puntos para el correcto funcionamiento de Canvas UML con Canvas:
+* PostgreSQL necesita usar codificación UTF8 para la base de datos de Canvas
+* `dynamic_settings.yml` necesita tener una configuración de producción. Esto se puede hacer agregando lo siguiente al final del documento:
+```
+production:
+  store:
+    canvas:
+      lti-keys:
+        jwk-past.json: "REEMPLAZAR CON UN JWK VÁLIDO"
+        jwk-present.json: "REEMPLAZAR CON UN JWK VÁLIDO"
+        jwk-future.json: "REEMPLAZAR CON UN JWK VÁLIDO"
+```
+* `session_store.yml` necesita estar presente, y debe tener la opción `secure: true` habilitada
+
