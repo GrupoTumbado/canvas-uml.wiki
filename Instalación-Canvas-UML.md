@@ -157,6 +157,3 @@ Recomendamos utilizar PM2 para manejar de manera automática el servidor de Node
 sysadmin@appserver:/var/canvas-uml$ npm install pm2@latest -g
 sysadmin@appserver:/var/canvas-uml$ pm2 start apps/dist/main
 ```
-
-# Configuraciones finales
-Con el código ejecutandos
