@@ -24,6 +24,9 @@ production:
 ```
 * `session_store.yml` necesita estar presente, y debe tener la opción `secure: true` habilitada
 
+## Configuración de [LTIaaS](https://ltiaas.com/)
+Para facilitar la autenticación con nuestro LMS y manejar el flujo de datos de manera más eficiente utilizamos LTIaaS. Es necesario crear una cuenta y configurarlo siguiendo su [guía de configuración](https://ltiaas.com/docs/account_setup/)
+
 ## Instalación de Docker (Opcional)
 Para nuestra guía utilizaremos Docker. Docker nos permite descargar imágenes de las diferentes bases de datos utilizadas por Canvas UML de manera sencilla. Si deseas no utilizar Docker será necesario que instales y configures las bases de datos de forma manual.
 
@@ -125,7 +128,7 @@ Después de instalar Node.js es necesario instalar todas las dependencias de Nod
 sysadmin@appserver:/var/canvas-uml$ npm install
 ```
 
-# Configuración estándar de canvas-uml
+# Configuración de Canvas UML
 
 Canvas UML contiene un archivo de configuración de ejemplo. Es necesario copiar este archivo y modificar sus contenidos.
 ```
